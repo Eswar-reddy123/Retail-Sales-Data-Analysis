@@ -1,0 +1,376 @@
+{
+  "headline": {
+    "total_transactions": 1000,
+    "unique_customers": 1000,
+    "total_units_sold": 2514,
+    "total_revenue": 456000.0,
+    "avg_order_value": 456.0,
+    "avg_basket_size": 2.51,
+    "min_date": "2023-01-01",
+    "max_date": "2024-01-01"
+  },
+  "monthly_trend": [
+    {
+      "year_month": "2023-01",
+      "orders": 76,
+      "units_sold": 195,
+      "revenue": 35450.0,
+      "aov": 466.45,
+      "mom_growth_pct": null
+    },
+    {
+      "year_month": "2023-02",
+      "orders": 85,
+      "units_sold": 214,
+      "revenue": 44060.0,
+      "aov": 518.35,
+      "mom_growth_pct": 24.29
+    },
+    {
+      "year_month": "2023-03",
+      "orders": 73,
+      "units_sold": 194,
+      "revenue": 28990.0,
+      "aov": 397.12,
+      "mom_growth_pct": -34.2
+    },
+    {
+      "year_month": "2023-04",
+      "orders": 86,
+      "units_sold": 214,
+      "revenue": 33870.0,
+      "aov": 393.84,
+      "mom_growth_pct": 16.83
+    },
+    {
+      "year_month": "2023-05",
+      "orders": 105,
+      "units_sold": 259,
+      "revenue": 53150.0,
+      "aov": 506.19,
+      "mom_growth_pct": 56.92
+    },
+    {
+      "year_month": "2023-06",
+      "orders": 77,
+      "units_sold": 197,
+      "revenue": 36715.0,
+      "aov": 476.82,
+      "mom_growth_pct": -30.92
+    },
+    {
+      "year_month": "2023-07",
+      "orders": 72,
+      "units_sold": 176,
+      "revenue": 35465.0,
+      "aov": 492.57,
+      "mom_growth_pct": -3.4
+    },
+    {
+      "year_month": "2023-08",
+      "orders": 94,
+      "units_sold": 227,
+      "revenue": 36960.0,
+      "aov": 393.19,
+      "mom_growth_pct": 4.22
+    },
+    {
+      "year_month": "2023-09",
+      "orders": 65,
+      "units_sold": 170,
+      "revenue": 23620.0,
+      "aov": 363.38,
+      "mom_growth_pct": -36.09
+    },
+    {
+      "year_month": "2023-10",
+      "orders": 96,
+      "units_sold": 252,
+      "revenue": 46580.0,
+      "aov": 485.21,
+      "mom_growth_pct": 97.21
+    },
+    {
+      "year_month": "2023-11",
+      "orders": 78,
+      "units_sold": 205,
+      "revenue": 34920.0,
+      "aov": 447.69,
+      "mom_growth_pct": -25.03
+    },
+    {
+      "year_month": "2023-12",
+      "orders": 91,
+      "units_sold": 207,
+      "revenue": 44690.0,
+      "aov": 491.1,
+      "mom_growth_pct": 27.98
+    },
+    {
+      "year_month": "2024-01",
+      "orders": 2,
+      "units_sold": 4,
+      "revenue": 1530.0,
+      "aov": 765.0,
+      "mom_growth_pct": -96.58
+    }
+  ],
+  "by_category": [
+    {
+      "product_category": "Electronics",
+      "orders": 342,
+      "units_sold": 849,
+      "revenue": 156905.0,
+      "revenue_share_pct": 34.41,
+      "aov": 458.79
+    },
+    {
+      "product_category": "Clothing",
+      "orders": 351,
+      "units_sold": 894,
+      "revenue": 155580.0,
+      "revenue_share_pct": 34.12,
+      "aov": 443.25
+    },
+    {
+      "product_category": "Beauty",
+      "orders": 307,
+      "units_sold": 771,
+      "revenue": 143515.0,
+      "revenue_share_pct": 31.47,
+      "aov": 467.48
+    }
+  ],
+  "by_price_tier": [
+    {
+      "price_tier": "Premium",
+      "orders": 396,
+      "order_share_pct": 39.6,
+      "revenue": 402900.0,
+      "revenue_share_pct": 88.36,
+      "aov": 1017.42
+    },
+    {
+      "price_tier": "Standard",
+      "orders": 604,
+      "order_share_pct": 60.4,
+      "revenue": 53100.0,
+      "revenue_share_pct": 11.64,
+      "aov": 87.91
+    }
+  ],
+  "by_demographic": [
+    {
+      "age_group": "18-25",
+      "gender": "Female",
+      "orders": 81,
+      "units_sold": 197,
+      "revenue": 39470.0,
+      "aov": 487.28
+    },
+    {
+      "age_group": "18-25",
+      "gender": "Male",
+      "orders": 88,
+      "units_sold": 215,
+      "revenue": 45080.0,
+      "aov": 512.27
+    },
+    {
+      "age_group": "26-35",
+      "gender": "Female",
+      "orders": 107,
+      "units_sold": 287,
+      "revenue": 55115.0,
+      "aov": 515.09
+    },
+    {
+      "age_group": "26-35",
+      "gender": "Male",
+      "orders": 98,
+      "units_sold": 253,
+      "revenue": 43365.0,
+      "aov": 442.5
+    },
+    {
+      "age_group": "36-45",
+      "gender": "Female",
+      "orders": 107,
+      "units_sold": 266,
+      "revenue": 46735.0,
+      "aov": 436.78
+    },
+    {
+      "age_group": "36-45",
+      "gender": "Male",
+      "orders": 95,
+      "units_sold": 240,
+      "revenue": 45135.0,
+      "aov": 475.11
+    },
+    {
+      "age_group": "46-55",
+      "gender": "Female",
+      "orders": 119,
+      "units_sold": 313,
+      "revenue": 53310.0,
+      "aov": 447.98
+    },
+    {
+      "age_group": "46-55",
+      "gender": "Male",
+      "orders": 110,
+      "units_sold": 275,
+      "revenue": 47380.0,
+      "aov": 430.73
+    },
+    {
+      "age_group": "56+",
+      "gender": "Female",
+      "orders": 96,
+      "units_sold": 235,
+      "revenue": 38210.0,
+      "aov": 398.02
+    },
+    {
+      "age_group": "56+",
+      "gender": "Male",
+      "orders": 99,
+      "units_sold": 233,
+      "revenue": 42200.0,
+      "aov": 426.26
+    }
+  ],
+  "by_gender_category": [
+    {
+      "gender": "Female",
+      "product_category": "Clothing",
+      "orders": 174,
+      "revenue": 81275.0,
+      "aov": 467.1
+    },
+    {
+      "gender": "Female",
+      "product_category": "Electronics",
+      "orders": 170,
+      "revenue": 76735.0,
+      "aov": 451.38
+    },
+    {
+      "gender": "Female",
+      "product_category": "Beauty",
+      "orders": 166,
+      "revenue": 74830.0,
+      "aov": 450.78
+    },
+    {
+      "gender": "Male",
+      "product_category": "Electronics",
+      "orders": 172,
+      "revenue": 80170.0,
+      "aov": 466.1
+    },
+    {
+      "gender": "Male",
+      "product_category": "Clothing",
+      "orders": 177,
+      "revenue": 74305.0,
+      "aov": 419.8
+    },
+    {
+      "gender": "Male",
+      "product_category": "Beauty",
+      "orders": 141,
+      "revenue": 68685.0,
+      "aov": 487.13
+    }
+  ],
+  "by_day_of_week": [
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "day_type": "Weekday",
+      "orders": 146,
+      "revenue": 70250.0,
+      "aov": 481.16
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "day_type": "Weekday",
+      "orders": 161,
+      "revenue": 69440.0,
+      "aov": 431.3
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "day_type": "Weekday",
+      "orders": 139,
+      "revenue": 58770.0,
+      "aov": 422.81
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "day_type": "Weekday",
+      "orders": 123,
+      "revenue": 53835.0,
+      "aov": 437.68
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "day_type": "Weekday",
+      "orders": 143,
+      "revenue": 66290.0,
+      "aov": 463.57
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "day_type": "Weekend",
+      "orders": 150,
+      "revenue": 78815.0,
+      "aov": 525.43
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "day_type": "Weekend",
+      "orders": 138,
+      "revenue": 58600.0,
+      "aov": 424.64
+    }
+  ],
+  "by_season": [
+    {
+      "season": "Winter",
+      "orders": 254,
+      "units_sold": 620,
+      "revenue": 125730.0,
+      "aov": 495.0
+    },
+    {
+      "season": "Spring",
+      "orders": 264,
+      "units_sold": 667,
+      "revenue": 116010.0,
+      "aov": 439.43
+    },
+    {
+      "season": "Summer",
+      "orders": 243,
+      "units_sold": 600,
+      "revenue": 109140.0,
+      "aov": 449.14
+    },
+    {
+      "season": "Fall",
+      "orders": 239,
+      "units_sold": 627,
+      "revenue": 105120.0,
+      "aov": 439.83
+    }
+  ]
+}

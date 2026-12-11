@@ -1,0 +1,47 @@
+{
+  "checked_at_utc": "2026-12-08T06:09:03.802679+00:00",
+  "row_count": 1000,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "no_missing_values",
+      "passed": true,
+      "metric": 0
+    },
+    {
+      "name": "unique_transaction_id",
+      "passed": true,
+      "metric": 0
+    },
+    {
+      "name": "valid_dates",
+      "passed": true,
+      "metric": 0
+    },
+    {
+      "name": "valid_age_range_18_100",
+      "passed": true,
+      "metric": 0
+    },
+    {
+      "name": "positive_quantity",
+      "passed": true,
+      "metric": 0
+    },
+    {
+      "name": "positive_unit_price",
+      "passed": true,
+      "metric": 0
+    },
+    {
+      "name": "amount_reconciliation",
+      "passed": true,
+      "metric": 0
+    },
+    {
+      "name": "valid_gender_values",
+      "passed": true,
+      "metric": 0
+    }
+  ]
+}

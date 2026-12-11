@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Sales Analytics — Executive BI Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div>
+                <span class="eyebrow">ENTERPRISE RETAIL ANALYTICS</span>
+                <h1>Retail Sales Performance Dashboard</h1>
+            </div>
+            <div class="topbar-actions">
+                <span id="status-badge" class="badge badge-ok">DW Connected</span>
+                <button id="export-btn" class="btn btn-primary" type="button">Export Filtered CSV</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Filter Bar -->
+        <section class="card filter-bar" aria-label="Dashboard Filters">
+            <div class="filter-group">
+                <label for="filter-category">Category</label>
+                <select id="filter-category"><option value="All">All Categories</option></select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-gender">Gender</label>
+                <select id="filter-gender"><option value="All">All Genders</option></select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-age">Age Group</label>
+                <select id="filter-age"><option value="All">All Age Groups</option></select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-tier">Price Tier</label>
+                <select id="filter-tier"><option value="All">All Price Tiers</option></select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-start">Start Date</label>
+                <input type="date" id="filter-start">
+            </div>
+            <div class="filter-group">
+                <label for="filter-end">End Date</label>
+                <input type="date" id="filter-end">
+            </div>
+            <div class="filter-actions">
+                <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+            </div>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid" aria-label="Headline KPIs">
+            <article class="card kpi-card">
+                <span class="kpi-label">Total Revenue</span>
+                <strong id="kpi-revenue" class="kpi-value">--</strong>
+                <span class="kpi-sub">Gross transaction value</span>
+            </article>
+            <article class="card kpi-card">
+                <span class="kpi-label">Total Orders</span>
+                <strong id="kpi-orders" class="kpi-value">--</strong>
+                <span class="kpi-sub">Unique transactions</span>
+            </article>
+            <article class="card kpi-card">
+                <span class="kpi-label">Average Order Value</span>
+                <strong id="kpi-aov" class="kpi-value">--</strong>
+                <span class="kpi-sub">Revenue per order</span>
+            </article>
+            <article class="card kpi-card">
+                <span class="kpi-label">Units Sold</span>
+                <strong id="kpi-units" class="kpi-value">--</strong>
+                <span id="kpi-basket" class="kpi-sub">Avg basket: -- units</span>
+            </article>
+        </section>
+
+        <!-- Automated Analytical Insights Strip -->
+        <section class="card insights-card" aria-label="Automated Dashboard Insights">
+            <div class="card-header">
+                <h2>Live Analytical Insights</h2>
+                <span class="card-subtitle">Auto-computed for current filter selection</span>
+            </div>
+            <div id="insights-grid" class="insights-grid"></div>
+        </section>
+
+        <!-- Charts Row 1 -->
+        <section class="charts-grid-2">
+            <article class="card chart-card">
+                <div class="card-header">
+                    <h2>Monthly Revenue Trend</h2>
+                    <span class="card-subtitle">Revenue ($) by month</span>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="chart-monthly" height="260"></canvas>
+                </div>
+            </article>
+            <article class="card chart-card">
+                <div class="card-header">
+                    <h2>Category &amp; Price Tier Mix</h2>
+                    <span class="card-subtitle">Revenue breakdown</span>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="chart-category" height="260"></canvas>
+                </div>
+            </article>
+        </section>
+
+        <!-- Charts Row 2 -->
+        <section class="charts-grid-3">
+            <article class="card chart-card">
+                <div class="card-header">
+                    <h2>Demographic Revenue (Age Group × Gender)</h2>
+                    <span class="card-subtitle">Grouped comparison</span>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="chart-demo" height="240"></canvas>
+                </div>
+            </article>
+            <article class="card chart-card">
+                <div class="card-header">
+                    <h2>Day-of-Week Revenue</h2>
+                    <span class="card-subtitle">Weekday vs Weekend</span>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="chart-dow" height="240"></canvas>
+                </div>
+            </article>
+            <article class="card chart-card">
+                <div class="card-header">
+                    <h2>Seasonal Performance</h2>
+                    <span class="card-subtitle">Revenue &amp; AOV by season</span>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="chart-season" height="240"></canvas>
+                </div>
+            </article>
+        </section>
+
+        <!-- Transactions Table -->
+        <section class="card table-card">
+            <div class="card-header">
+                <h2>Recent Filtered Transactions</h2>
+                <span id="table-count" class="card-subtitle">Showing latest 50 rows</span>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TX ID</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Gender</th>
+                            <th>Age (Group)</th>
+                            <th>Category</th>
+                            <th>Tier</th>
+                            <th class="num">Qty</th>
+                            <th class="num">Unit Price</th>
+                            <th class="num">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tx-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="tooltip" class="chart-tooltip hidden"></div>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

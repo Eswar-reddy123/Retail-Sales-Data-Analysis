@@ -1,0 +1,16 @@
+product_key,product_category,unit_price,price_tier
+1,Beauty,25.0,Standard
+2,Beauty,30.0,Standard
+3,Beauty,50.0,Standard
+4,Beauty,300.0,Premium
+5,Beauty,500.0,Premium
+6,Clothing,25.0,Standard
+7,Clothing,30.0,Standard
+8,Clothing,50.0,Standard
+9,Clothing,300.0,Premium
+10,Clothing,500.0,Premium
+11,Electronics,25.0,Standard
+12,Electronics,30.0,Standard
+13,Electronics,50.0,Standard
+14,Electronics,300.0,Premium
+15,Electronics,500.0,Premium

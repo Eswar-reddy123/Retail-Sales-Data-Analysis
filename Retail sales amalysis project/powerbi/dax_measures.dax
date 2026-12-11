@@ -1,0 +1,99 @@
+-- ============================================================================
+-- Enterprise DAX Measures Library — Retail Sales Analytics
+-- Create a dedicated "_Measures" table in Power BI Desktop and paste these.
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 01. Core KPIs
+-- ----------------------------------------------------------------------------
+Total Revenue =
+SUM( fact_sales[total_amount] )
+
+Total Orders =
+DISTINCTCOUNT( fact_sales[transaction_id] )
+
+Unique Customers =
+DISTINCTCOUNT( fact_sales[customer_key] )
+
+Total Units Sold =
+SUM( fact_sales[quantity] )
+
+Average Order Value (AOV) =
+DIVIDE( [Total Revenue], [Total Orders], 0 )
+
+Avg Basket Size =
+DIVIDE( [Total Units Sold], [Total Orders], 0 )
+
+-- ----------------------------------------------------------------------------
+-- 02. Time Intelligence (requires dim_date marked as Date Table on [full_date])
+-- ----------------------------------------------------------------------------
+Prev Month Revenue =
+CALCULATE(
+    [Total Revenue],
+    DATEADD( dim_date[full_date], -1, MONTH )
+)
+
+MoM Revenue Change =
+[Total Revenue] - [Prev Month Revenue]
+
+MoM Revenue Growth % =
+DIVIDE( [MoM Revenue Change], [Prev Month Revenue], BLANK() )
+
+YTD Revenue =
+TOTALYTD( [Total Revenue], dim_date[full_date] )
+
+-- ----------------------------------------------------------------------------
+-- 03. Mix, Share & Pareto Analysis
+-- ----------------------------------------------------------------------------
+Category Revenue Share % =
+DIVIDE(
+    [Total Revenue],
+    CALCULATE( [Total Revenue], ALL( dim_product[product_category] ) ),
+    0
+)
+
+Premium Revenue =
+CALCULATE(
+    [Total Revenue],
+    dim_product[price_tier] = "Premium"
+)
+
+Standard Revenue =
+CALCULATE(
+    [Total Revenue],
+    dim_product[price_tier] = "Standard"
+)
+
+Premium Revenue Share % =
+DIVIDE( [Premium Revenue], [Total Revenue], 0 )
+
+Standard Orders Share % =
+DIVIDE(
+    CALCULATE( [Total Orders], dim_product[price_tier] = "Standard" ),
+    [Total Orders],
+    0
+)
+
+-- ----------------------------------------------------------------------------
+-- 04. Behavioral & Calendar Segments
+-- ----------------------------------------------------------------------------
+Weekend Revenue =
+CALCULATE(
+    [Total Revenue],
+    dim_date[is_weekend] = 1
+)
+
+Weekday Revenue =
+CALCULATE(
+    [Total Revenue],
+    dim_date[is_weekend] = 0
+)
+
+Weekend Revenue Share % =
+DIVIDE( [Weekend Revenue], [Total Revenue], 0 )
+
+Selected Scope Label =
+VAR SelectedCat = SELECTEDVALUE( dim_product[product_category], "All Categories" )
+VAR SelectedGender = SELECTEDVALUE( dim_customer[gender], "All Genders" )
+RETURN
+    SelectedCat & " | " & SelectedGender
